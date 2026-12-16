@@ -6,7 +6,7 @@ Chào cậu! Đây là trang web ôn tập trắc nghiệm cuối kỳ môn **Ph
 
 ## 🔗 Link vào làm bài trực tiếp
 
-👉 **Bấm vào đây để bắt đầu ôn tập:** `[DÁN_LINK_GITHUB_PAGES_CỦA_BẠN_VÀO_ĐÂY]`
+👉 **Bấm vào đây để bắt đầu ôn tập:** https://viluuaerotech-source.github.io/PLDC/
 
 ---
 
