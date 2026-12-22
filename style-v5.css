@@ -1,0 +1,574 @@
+/* ==========================================================================
+   Style bổ trợ cho Hệ thống Ôn tập Trắc nghiệm Pháp luật Việt Nam Đại cương
+   Theme sáng: Đỏ - Vàng | Theme tối: Xanh rêu đậm - Vàng đất nhẹ
+   ========================================================================== */
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #fffcf5;
+  color: #1c1917;
+}
+
+/* Custom scrollbar tông Đỏ - Vàng mượt mà */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fef3c7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f59e0b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+/* Hiệu ứng chuyển màn hình mượt mà */
+.fade-in {
+  animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Safe area cho thiết bị di động có tai thỏ */
+header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+footer {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================================================
+   CHẾ ĐỘ TỐI: Xanh rêu đậm (chủ đạo) & Vàng đất nhẹ (phụ đạo)
+   Chỉ kích hoạt khi thẻ <html> có thuộc tính data-theme="dark"
+   ========================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-main: #111813;
+  --bg-header: #162119;
+  --bg-surface: #1b261e;
+  --bg-elevated: #223026;
+  --bg-soft: #29392d;
+  --border-color: #2f4133;
+  --border-strong: #435a48;
+  --border-gold: rgba(212, 180, 117, 0.45);
+  --accent: #d4b475;
+  --accent-hover: #e2c790;
+  --accent-soft: rgba(212, 180, 117, 0.14);
+  --accent-soft-hover: rgba(212, 180, 117, 0.22);
+  --text-primary: #e8ede9;
+  --text-secondary: #a8b8aa;
+  --text-muted: #889a8b;
+  --text-gold: #dfbf82;
+  --text-on-accent: #141c16;
+  --success-bg: #142e23;
+  --success-border: #2f7d5d;
+  --success-solid: #247a57;
+  --success-text: #b6f0d4;
+  --danger-bg: #331c1b;
+  --danger-border: #b8534c;
+  --danger-solid: #a93f3a;
+  --danger-text: #f5c2bd;
+  --note-bg: #2b2619;
+  --note-border: #a88a4a;
+  --note-text: #f0dcaa;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="dark"] ::selection {
+  background-color: rgba(212, 180, 117, 0.35);
+  color: #f4f7f4;
+}
+
+/* Scrollbar chế độ tối */
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg-header);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #3d5242;
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Đổ bóng dịu hơn trên nền tối */
+[data-theme="dark"] .shadow-sm {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="dark"] .shadow-md {
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .shadow-2xl {
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* Header & Footer */
+[data-theme="dark"] header {
+  background-color: rgba(22, 33, 25, 0.94);
+  border-color: var(--border-gold);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] footer {
+  background-color: var(--bg-header);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] header .text-white,
+[data-theme="dark"] header .text-amber-50,
+[data-theme="dark"] header .text-amber-100 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] header .text-amber-200,
+[data-theme="dark"] header .text-amber-300,
+[data-theme="dark"] header .text-amber-400 {
+  color: var(--accent);
+}
+
+/* Banner & nền chuyển sắc (Dashboard, Luyện đề, Logo, Header Modal) */
+[data-theme="dark"] .bg-gradient-to-r {
+  background-image: linear-gradient(to right, #1a281e, #223327, #2c4031);
+}
+
+[data-theme="dark"] #view-dashboard .pt-4 > .bg-gradient-to-r {
+  background-image: linear-gradient(to right, #2e2a1d, #203025, #162119);
+}
+
+[data-theme="dark"] .bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, #25362a, #19261d, #443922);
+}
+
+[data-theme="dark"] .bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, #1b281f, #26382b);
+}
+
+/* Thanh tiến độ bài làm (ưu tiên ghi đè .bg-gradient-to-r) */
+[data-theme="dark"] #quiz-progress-bar {
+  background-image: linear-gradient(to right, #9e8147, #d4b475, #e8cfa0);
+}
+
+/* Thẻ thống kê & badge mờ trong 2 banner */
+[data-theme="dark"] .bg-red-950\/35,
+[data-theme="dark"] .bg-red-950\/40 {
+  background-color: rgba(14, 21, 16, 0.52);
+}
+
+[data-theme="dark"] .bg-amber-300\/20 {
+  background-color: rgba(212, 180, 117, 0.16);
+}
+
+[data-theme="dark"] .border-amber-300\/35,
+[data-theme="dark"] .border-amber-300\/40,
+[data-theme="dark"] .border-amber-400\/40 {
+  border-color: rgba(212, 180, 117, 0.35);
+}
+
+/* Nền mờ phía sau modal */
+[data-theme="dark"] .bg-stone-900\/60 {
+  background-color: rgba(7, 11, 8, 0.72);
+}
+
+/* Ô nhập liệu, ghi chú, checkbox */
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="search"],
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: var(--bg-main);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: var(--accent);
+  outline-color: var(--accent);
+}
+
+[data-theme="dark"] .focus\:ring-red-400:focus,
+[data-theme="dark"] .focus\:ring-red-500:focus {
+  --tw-ring-color: rgba(212, 180, 117, 0.55);
+}
+
+[data-theme="dark"] input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* Nền & thẻ (Cards / Surfaces) */
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-white\/95,
+[data-theme="dark"] .bg-white\/90,
+[data-theme="dark"] .bg-white\/80 {
+  background-color: var(--bg-surface);
+}
+
+[data-theme="dark"] .bg-amber-50,
+[data-theme="dark"] .bg-amber-50\/90,
+[data-theme="dark"] .bg-amber-50\/80,
+[data-theme="dark"] .bg-amber-50\/70,
+[data-theme="dark"] .bg-amber-50\/60,
+[data-theme="dark"] .bg-amber-50\/50,
+[data-theme="dark"] .bg-amber-50\/40,
+[data-theme="dark"] .bg-amber-50\/30,
+[data-theme="dark"] .bg-stone-50,
+[data-theme="dark"] .bg-stone-50\/70,
+[data-theme="dark"] .bg-stone-100 {
+  background-color: var(--bg-elevated);
+}
+
+[data-theme="dark"] .bg-amber-100,
+[data-theme="dark"] .bg-amber-100\/80,
+[data-theme="dark"] .bg-amber-100\/70,
+[data-theme="dark"] .bg-amber-200 {
+  background-color: var(--bg-soft);
+}
+
+[data-theme="dark"] .bg-stone-200 {
+  background-color: #2f3f33;
+}
+
+/* Màu nhấn chính (Vàng đất nhẹ thay cho Đỏ đậm) */
+[data-theme="dark"] .bg-red-700,
+[data-theme="dark"] .bg-red-800,
+[data-theme="dark"] .bg-amber-500 {
+  background-color: var(--accent);
+}
+
+[data-theme="dark"] .bg-yellow-400 {
+  background-color: #e0be6f;
+}
+
+/* Chữ trung tính & chữ nhấn vàng đất */
+[data-theme="dark"] .text-stone-900,
+[data-theme="dark"] .text-stone-800 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .text-stone-700,
+[data-theme="dark"] .text-stone-600 {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .text-stone-500,
+[data-theme="dark"] .text-stone-400 {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .text-amber-50 {
+  color: #edf1ed;
+}
+
+[data-theme="dark"] .text-amber-50\/90 {
+  color: rgba(232, 237, 233, 0.88);
+}
+
+[data-theme="dark"] .text-amber-100 {
+  color: #e9d7ad;
+}
+
+[data-theme="dark"] .text-amber-200,
+[data-theme="dark"] .text-amber-300 {
+  color: #e2c588;
+}
+
+[data-theme="dark"] .text-amber-950,
+[data-theme="dark"] .text-amber-900,
+[data-theme="dark"] .text-amber-800,
+[data-theme="dark"] .text-amber-600,
+[data-theme="dark"] .text-red-950,
+[data-theme="dark"] .text-red-900,
+[data-theme="dark"] .text-red-800,
+[data-theme="dark"] .text-red-700,
+[data-theme="dark"] .text-red-600 {
+  color: var(--text-gold);
+}
+
+/* Chữ tối trên nền nút/badge vàng đất để giữ độ tương phản cao */
+[data-theme="dark"] .bg-red-700.text-amber-50,
+[data-theme="dark"] .bg-red-700.text-amber-100,
+[data-theme="dark"] .bg-red-700.text-white,
+[data-theme="dark"] .bg-red-800.text-amber-50,
+[data-theme="dark"] .bg-red-800.text-amber-100,
+[data-theme="dark"] .bg-red-800.text-white,
+[data-theme="dark"] .bg-amber-500.text-red-950,
+[data-theme="dark"] .bg-red-700 .text-amber-50,
+[data-theme="dark"] .bg-red-700 .text-amber-100,
+[data-theme="dark"] .bg-red-800 .text-amber-50,
+[data-theme="dark"] .bg-red-800 .text-amber-100,
+[data-theme="dark"] header .bg-red-700,
+[data-theme="dark"] header .bg-red-800,
+[data-theme="dark"] header .bg-red-700.text-amber-50,
+[data-theme="dark"] header .bg-red-800.text-amber-50,
+[data-theme="dark"] header .bg-red-700 .text-amber-50,
+[data-theme="dark"] header .bg-red-800 .text-amber-50 {
+  color: var(--text-on-accent);
+}
+
+/* Viền & đường kẻ */
+[data-theme="dark"] .border-amber-100,
+[data-theme="dark"] .border-amber-200,
+[data-theme="dark"] .border-amber-200\/80,
+[data-theme="dark"] .border-stone-200,
+[data-theme="dark"] .border-stone-300 {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .border-amber-300,
+[data-theme="dark"] .border-amber-300\/80,
+[data-theme="dark"] .border-red-300 {
+  border-color: var(--border-gold);
+}
+
+[data-theme="dark"] .border-red-200 {
+  border-color: #6b4340;
+}
+
+[data-theme="dark"] .border-amber-400,
+[data-theme="dark"] .border-amber-500,
+[data-theme="dark"] .border-red-600 {
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .border-white {
+  border-color: var(--bg-surface);
+}
+
+[data-theme="dark"] .border-red-800 {
+  border-color: var(--bg-main);
+}
+
+/* Ring (logo, câu đang xem trong bản đồ câu hỏi, chấm note) */
+[data-theme="dark"] .ring-offset-2 {
+  --tw-ring-offset-color: var(--bg-surface);
+}
+
+[data-theme="dark"] .ring-red-950 {
+  --tw-ring-color: var(--accent);
+}
+
+[data-theme="dark"] .ring-amber-300\/60 {
+  --tw-ring-color: rgba(212, 180, 117, 0.45);
+}
+
+[data-theme="dark"] .ring-red-800 {
+  --tw-ring-color: var(--bg-main);
+}
+
+/* Trạng thái phương án đang chọn (chế độ làm hết rồi Review) */
+[data-theme="dark"] .bg-amber-50.border-red-600 {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+/* Nhãn "Đáp án đang chọn / Flagged" & badge vàng đất */
+[data-theme="dark"] .bg-amber-200.border-amber-500 {
+  background-color: var(--accent-soft-hover);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+[data-theme="dark"] .bg-amber-100.border-amber-300,
+[data-theme="dark"] .bg-amber-100.border-amber-400 {
+  background-color: var(--accent-soft);
+  border-color: var(--border-gold);
+  color: var(--accent-hover);
+}
+
+/* Badge phản hồi điểm trung bình */
+[data-theme="dark"] .bg-amber-100\/70.border-amber-400 {
+  background-color: var(--note-bg);
+  border-color: var(--note-border);
+  color: var(--note-text);
+}
+
+/* 4 badge chương & badge "bẫy đề" hài hòa với nền xanh rêu */
+[data-theme="dark"] .bg-red-100.border-red-200 {
+  background-color: #33281d;
+  border-color: #6c5236;
+  color: #e6c697;
+}
+
+[data-theme="dark"] .bg-red-50.border-red-200 {
+  background-color: #2f241d;
+  border-color: #8a603f;
+  color: #f0c79e;
+}
+
+[data-theme="dark"] .bg-orange-100.border-orange-300 {
+  background-color: #31251b;
+  border-color: #6e5133;
+  color: #eac496;
+}
+
+[data-theme="dark"] .bg-rose-100.border-rose-200 {
+  background-color: #312124;
+  border-color: #6b434a;
+  color: #ebbcc4;
+}
+
+/* Trạng thái ĐÚNG & khung giải thích ngay (xanh ngọc dịu) */
+[data-theme="dark"] .bg-emerald-50 {
+  background-color: var(--success-bg);
+}
+
+[data-theme="dark"] .bg-emerald-50\/80 {
+  background-color: rgba(20, 46, 35, 0.85);
+}
+
+[data-theme="dark"] .bg-emerald-100 {
+  background-color: #193b2d;
+}
+
+[data-theme="dark"] .border-emerald-200,
+[data-theme="dark"] .border-emerald-400,
+[data-theme="dark"] .border-emerald-500 {
+  border-color: var(--success-border);
+}
+
+[data-theme="dark"] .bg-emerald-600 {
+  background-color: var(--success-solid);
+  color: #f2fff9;
+}
+
+[data-theme="dark"] .text-emerald-950,
+[data-theme="dark"] .text-emerald-900,
+[data-theme="dark"] .text-emerald-800,
+[data-theme="dark"] .text-emerald-700,
+[data-theme="dark"] .text-emerald-600 {
+  color: var(--success-text);
+}
+
+/* Trạng thái SAI, cảnh báo hết giờ & ô thống kê Số câu SAI */
+[data-theme="dark"] .bg-red-50.border-red-500,
+[data-theme="dark"] .bg-red-50.border-red-400,
+[data-theme="dark"] .bg-red-50.border-red-300,
+[data-theme="dark"] .bg-red-50.border-red-200:has(#rev-wrong) {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+[data-theme="dark"] .bg-red-100:not(.border-red-200) {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+[data-theme="dark"] .border-red-500 {
+  border-color: var(--danger-border);
+}
+
+[data-theme="dark"] .bg-red-600 {
+  background-color: var(--danger-solid);
+  color: #fff5f4;
+}
+
+[data-theme="dark"] .bg-red-50.border-red-400 .text-red-700,
+[data-theme="dark"] .bg-red-50.border-red-500 .text-red-700,
+[data-theme="dark"] .bg-red-50.border-red-300 .text-red-900,
+[data-theme="dark"] .bg-red-50.border-red-200:has(#rev-wrong) .text-red-700,
+[data-theme="dark"] .bg-red-100:not(.border-red-200).text-red-800 {
+  color: var(--danger-text);
+}
+
+/* Ghi chú của bạn */
+[data-theme="dark"] .bg-yellow-50,
+[data-theme="dark"] .bg-yellow-100 {
+  background-color: var(--note-bg);
+}
+
+[data-theme="dark"] .border-yellow-400 {
+  border-color: var(--note-border);
+}
+
+[data-theme="dark"] .bg-yellow-50 .text-amber-950,
+[data-theme="dark"] .bg-yellow-100.text-amber-900 {
+  color: var(--note-text);
+}
+
+[data-theme="dark"] .bg-yellow-50 .text-stone-800 {
+  color: #e8e3d5;
+}
+
+/* Hiệu ứng Hover */
+[data-theme="dark"] .hover\:bg-red-800:hover,
+[data-theme="dark"] .hover\:bg-red-900:hover,
+[data-theme="dark"] .hover\:bg-amber-600:hover {
+  background-color: var(--accent-hover);
+}
+
+[data-theme="dark"] .hover\:bg-amber-50:hover,
+[data-theme="dark"] .hover\:bg-amber-50\/40:hover {
+  background-color: #253429;
+}
+
+[data-theme="dark"] .hover\:bg-amber-100:hover,
+[data-theme="dark"] .hover\:bg-white\/20:hover {
+  background-color: var(--accent-soft);
+}
+
+[data-theme="dark"] .hover\:bg-amber-200:hover {
+  background-color: var(--accent-soft-hover);
+}
+
+[data-theme="dark"] .hover\:bg-red-50:hover {
+  background-color: var(--danger-bg);
+}
+
+[data-theme="dark"] .hover\:bg-emerald-50:hover {
+  background-color: var(--success-bg);
+}
+
+[data-theme="dark"] .hover\:bg-emerald-700:hover {
+  background-color: #2c9067;
+}
+
+[data-theme="dark"] .hover\:bg-red-700:hover {
+  background-color: #be4a45;
+}
+
+[data-theme="dark"] .hover\:border-red-400:hover,
+[data-theme="dark"] .hover\:border-red-500:hover,
+[data-theme="dark"] .hover\:border-amber-400:hover {
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .hover\:text-red-900:hover,
+[data-theme="dark"] .hover\:text-red-800:hover,
+[data-theme="dark"] .hover\:text-red-700:hover,
+[data-theme="dark"] .hover\:text-amber-900:hover {
+  color: var(--accent-hover);
+}

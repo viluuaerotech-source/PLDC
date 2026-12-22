@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hệ thống Ôn tập Trắc nghiệm Pháp luật Việt Nam Đại cương</title>
+  <!-- Google Fonts: Inter (hỗ trợ tiếng Việt sắc nét, hiện đại) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            vnred: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            },
+            vngold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style-v5.css" />
+  <link rel="stylesheet" href="style-v5.css" />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-red-950">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-amber-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="handleHeaderHomeClick()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-700 via-red-800 to-amber-600 text-amber-200 flex items-center justify-center shadow-sm ring-2 ring-amber-300/60 shrink-0">
+          <!-- Icon Cán cân công lý -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 8l3 6H2l3-6zm14 0l3 6h-6l3-6zM5 8h14" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-sm sm:text-base md:text-lg font-bold text-red-950 line-clamp-1">
+            Ôn tập Pháp luật Việt Nam Đại cương
+          </h1>
+          <p class="text-xs text-stone-600 font-medium">4 Chương (115 câu ôn tập) • Phần Luyện đề thi (2 đề – 40 câu/đề)</p>
+        </div>
+      </div>
+
+      <div id="header-actions" class="flex items-center gap-2">
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          onclick="toggleTheme()"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-red-900 hover:bg-amber-100 rounded-lg border border-amber-300 bg-amber-50/70 transition shrink-0 whitespace-nowrap"
+          title="Chuyển sang chế độ tối"
+        >
+          🌙 Chế độ tối
+        </button>
+
+        <button onclick="openResetModal()" id="btn-reset-storage" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-800 hover:text-red-900 hover:bg-amber-100 rounded-lg border border-amber-300 bg-amber-50/70 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Đặt lại tiến độ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 1. VIEW: MODULE DASHBOARD -->
+    <section id="view-dashboard" class="fade-in space-y-6">
+      <!-- Banner giới thiệu -->
+      <div class="bg-gradient-to-r from-red-900 via-red-700 to-amber-600 rounded-2xl p-6 sm:p-8 text-white shadow-md border border-amber-400/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-300/20 text-amber-100 border border-amber-300/40">
+              Hệ thống Ôn tập Trắc nghiệm Theo Từng Chương
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-50">
+              Pháp luật Việt Nam Đại cương
+            </h2>
+            <p class="text-sm sm:text-base text-amber-50/90 leading-relaxed">
+              Luyện tập đầy đủ <strong class="text-amber-300">115 câu hỏi</strong> chia theo 4 chương trọng tâm. Hỗ trợ lọc nhanh câu <strong class="text-amber-300">Trọng tâm / Bẫy đề</strong>, đánh dấu xem lại, lưu tiến độ tự động và xem giải thích chi tiết sau khi làm bài.
+            </p>
+          </div>
+          <!-- Thống kê tổng quan -->
+          <div class="grid grid-cols-2 gap-3 shrink-0">
+            <div class="bg-red-950/35 backdrop-blur border border-amber-300/35 rounded-xl p-4 text-center min-w-[120px]">
+              <div id="stat-modules-done" class="text-2xl font-extrabold text-white">0/4</div>
+              <div class="text-xs text-amber-200 mt-1">Chương đã xong</div>
+            </div>
+            <div class="bg-red-950/35 backdrop-blur border border-amber-300/35 rounded-xl p-4 text-center min-w-[120px]">
+              <div id="stat-avg-score" class="text-2xl font-extrabold text-amber-300">--%</div>
+              <div class="text-xs text-amber-200 mt-1">Điểm TB cao nhất</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh Tùy chọn trước khi vào làm bài -->
+      <div class="bg-white border border-amber-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-bold text-red-950 uppercase tracking-wider flex items-center gap-2">
+              <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Cài đặt chế độ làm bài
+            </h3>
+            <p class="text-xs text-stone-500 mt-0.5">Áp dụng ngay khi bạn bấm "Bắt đầu ôn tập phần này"</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 sm:gap-5">
+            <!-- Chế độ hiển thị đáp án -->
+            <div class="inline-flex rounded-xl bg-amber-50 p-1 border border-amber-200">
+              <button type="button" id="mode-review-end" onclick="setQuizMode('review_end')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-red-700 text-amber-50 shadow-sm">
+                Làm hết phần rồi Review
+              </button>
+              <button type="button" id="mode-instant" onclick="setQuizMode('instant')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-stone-700 hover:text-red-800">
+                Xem đáp án ngay
+              </button>
+            </div>
+
+            <!-- Checkbox Xáo trộn -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm font-medium text-stone-700">
+              <input type="checkbox" id="opt-shuffle" class="w-4 h-4 rounded accent-red-700 border-amber-300 focus:ring-red-500" />
+              <span>Xáo trộn thứ tự câu</span>
+            </label>
+
+            <!-- Checkbox Chỉ lọc câu Trọng tâm -->
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm font-medium text-red-700">
+              <input type="checkbox" id="opt-hot-only" class="w-4 h-4 rounded accent-red-700 border-red-300 focus:ring-red-500" />
+              <span>Chỉ lọc câu Trọng tâm / Bẫy đề</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách 4 Chương ôn tập -->
+      <div id="module-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- ==================== SECTION: LUYỆN ĐỀ THI ==================== -->
+      <div class="pt-4 space-y-5">
+        <div class="bg-gradient-to-r from-amber-600 via-red-700 to-red-950 rounded-2xl p-6 sm:p-7 text-white shadow-md border border-amber-400/40">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-300/20 text-amber-100 border border-amber-300/40">
+                📝 Khu vực Luyện đề & Thi thử
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-amber-50">
+                Ôn thi Tổng hợp – Thực chiến Đề thi
+              </h2>
+              <p class="text-sm text-amber-50/90 leading-relaxed">
+                Chọn <strong class="text-amber-300">Luyện đề (không giới hạn thời gian)</strong> để rèn kỹ năng hoặc <strong class="text-amber-300">Thi thử (đếm ngược 50 phút)</strong> sát với thực tế. Hỗ trợ <strong class="text-amber-300">ghi chú (Note)</strong> ngay trong lúc làm bài và xem lại toàn bộ note ở phần Review!
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <span class="px-3 py-2 rounded-xl bg-red-950/40 border border-amber-300/35 text-xs font-semibold text-amber-100">
+                ⏱ Chuẩn thi thử: 50 phút
+              </span>
+              <span class="px-3 py-2 rounded-xl bg-red-950/40 border border-amber-300/35 text-xs font-semibold text-amber-300">
+                🗒 Có khung ghi Note
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danh sách các đề thi -->
+        <div id="exam-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VIEW: QUIZ INTERFACE -->
+    <section id="view-quiz" class="hidden fade-in space-y-5">
+      <!-- Top bar của bài làm -->
+      <div class="bg-white border border-amber-200 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="confirmExitQuiz()" class="inline-flex items-center gap-1 text-xs font-semibold text-stone-700 hover:text-red-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1.5 rounded-lg transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Chọn phần khác
+            </button>
+            <span id="quiz-mode-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-red-800 border border-red-200">
+              Chế độ: Làm hết rồi Review
+            </span>
+          </div>
+          <h2 id="quiz-module-title" class="text-base sm:text-lg font-bold text-stone-900"></h2>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Đồng hồ đếm ngược (chỉ hiện ở chế độ Thi thử) -->
+          <div id="quiz-timer-box" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-400 text-red-900 font-mono text-sm font-extrabold">
+            <svg class="w-4 h-4 text-red-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="quiz-timer-display">50:00</span>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-stone-500 font-medium">Tiến độ đã chọn</div>
+            <div id="quiz-progress-text" class="text-sm font-bold text-red-700">0 / 0 câu</div>
+          </div>
+          <button onclick="attemptSubmitQuiz()" class="px-4 py-2.5 bg-red-700 hover:bg-red-800 text-amber-50 text-sm font-semibold rounded-xl shadow-sm transition active:scale-[0.98]">
+            Nộp bài & Review
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh tiến độ -->
+      <div class="w-full bg-amber-100 rounded-full h-2.5 overflow-hidden border border-amber-200">
+        <div id="quiz-progress-bar" class="bg-gradient-to-r from-red-700 via-red-600 to-amber-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Layout 2 cột: Câu hỏi chính + Bảng điều hướng -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: Câu hỏi hiện tại -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white border border-amber-200 rounded-2xl p-5 sm:p-7 shadow-sm space-y-5">
+            <!-- Header câu hỏi -->
+            <div class="flex items-center justify-between gap-2 flex-wrap border-b border-amber-100 pb-4">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span id="q-number-badge" class="inline-flex items-center px-3 py-1 rounded-lg bg-red-800 text-amber-100 text-xs font-bold">
+                  Câu 1
+                </span>
+                <span id="q-hot-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 text-red-800 border border-amber-400 text-xs font-bold">
+                  🔥 TRỌNG TÂM / BẪY ĐỀ
+                </span>
+              </div>
+              <button id="btn-flag-question" onclick="toggleFlagCurrent()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flag-text">Đánh dấu xem lại</span>
+              </button>
+            </div>
+
+            <!-- Nội dung câu hỏi -->
+            <div id="q-text" class="text-base sm:text-lg font-semibold text-stone-900 leading-relaxed"></div>
+
+            <!-- 4 Phương án A, B, C, D -->
+            <div id="q-options" class="space-y-3 pt-1"></div>
+
+            <!-- Khung giải thích ngay (chỉ hiện ở chế độ Xem đáp án ngay) -->
+            <div id="q-instant-explanation" class="hidden rounded-xl bg-emerald-50/80 border border-emerald-200 p-4 text-sm text-stone-800 space-y-1.5">
+              <div class="font-bold text-emerald-800 flex items-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Giải thích & Căn cứ pháp lý
+              </div>
+              <p id="q-instant-explanation-text" class="leading-relaxed text-stone-700 whitespace-pre-line"></p>
+            </div>
+
+            <!-- Khung Ghi chú (Note) cho câu hỏi hiện tại -->
+            <div class="rounded-xl bg-amber-50/80 border border-amber-300 p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="q-note-input" class="text-xs font-bold text-red-950 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                  Ghi chú cá nhân cho câu này (tự lưu để xem lại khi Review)
+                </label>
+                <span id="q-note-saved-badge" class="hidden text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">Đã lưu</span>
+              </div>
+              <textarea id="q-note-input" rows="2" oninput="handleNoteInput(this.value)" placeholder="Ví dụ: phân vân giữa B và C, cần xem lại Điều 644 BLDS..." class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-red-400 resize-y"></textarea>
+            </div>
+
+            <!-- Điều hướng Trước / Sau -->
+            <div class="flex items-center justify-between pt-4 border-t border-amber-100">
+              <button id="btn-prev-q" onclick="navigateQuestion(-1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50/50 hover:bg-amber-100 text-red-950 text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                Câu trước
+              </button>
+              <button id="btn-next-q" onclick="navigateQuestion(1)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-900 text-amber-50 text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                Câu tiếp theo
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bảng điều hướng câu hỏi (Question Map) -->
+        <aside class="lg:col-span-4 bg-white border border-amber-200 rounded-2xl p-5 shadow-sm space-y-4 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-red-950">Bảng điều hướng câu hỏi</h3>
+            <span id="qmap-flagged-count" class="text-xs font-medium text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
+              0 đánh dấu
+            </span>
+          </div>
+
+          <div id="question-map" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto p-1"></div>
+
+          <!-- Chú thích màu -->
+          <div class="pt-3 border-t border-amber-100 grid grid-cols-2 gap-2 text-xs text-stone-600">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-red-700 inline-block"></span> Đã chọn
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-amber-50 border border-amber-300 inline-block"></span> Chưa chọn
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-amber-100 border-2 border-amber-500 inline-block"></span> Đánh dấu xem lại
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded ring-2 ring-red-950 bg-white inline-block"></span> Đang xem
+            </div>
+            <div class="flex items-center gap-2 col-span-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 ring-1 ring-red-800 inline-block"></span> Chấm vàng ở góc: câu đã ghi chú (Note)
+            </div>
+          </div>
+
+          <button onclick="attemptSubmitQuiz()" class="w-full py-2.5 bg-red-700 hover:bg-red-800 text-amber-50 text-sm font-semibold rounded-xl shadow-sm transition">
+            Nộp bài & Review phần này
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. VIEW: DETAILED REVIEW -->
+    <section id="view-review" class="hidden fade-in space-y-6">
+      <!-- Bảng thống kê kết quả -->
+      <div class="bg-white border border-amber-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-100 pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-700">Kết quả ôn tập chi tiết</span>
+            <h2 id="review-module-title" class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1"></h2>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-semibold shadow-sm transition">
+              Làm lại chỉ các câu đã sai
+            </button>
+            <button id="btn-retry-full" onclick="retryFullModule()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-red-950 text-sm font-bold shadow-sm transition">
+              Làm lại toàn bộ
+            </button>
+            <button onclick="showDashboard()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-red-950 text-sm font-semibold transition">
+              Quay về trang chủ
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Ô thống kê trực quan -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase">Số câu ĐÚNG</div>
+            <div id="rev-correct" class="text-3xl font-extrabold text-emerald-600 mt-1">0</div>
+          </div>
+          <div class="rounded-xl bg-red-50 border border-red-200 p-4 text-center">
+            <div class="text-xs font-semibold text-red-700 uppercase">Số câu SAI</div>
+            <div id="rev-wrong" class="text-3xl font-extrabold text-red-700 mt-1">0</div>
+          </div>
+          <div class="rounded-xl bg-stone-100 border border-stone-200 p-4 text-center">
+            <div class="text-xs font-semibold text-stone-600 uppercase">Bỏ trống</div>
+            <div id="rev-unanswered" class="text-3xl font-extrabold text-stone-700 mt-1">0</div>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-300 p-4 text-center">
+            <div class="text-xs font-semibold text-amber-900 uppercase">Tỷ lệ chính xác</div>
+            <div id="rev-percent" class="text-3xl font-extrabold text-red-700 mt-1">0%</div>
+          </div>
+        </div>
+
+        <!-- Nhận xét -->
+        <div id="rev-feedback-box" class="rounded-xl p-4 border flex items-start gap-3">
+          <div class="text-2xl leading-none mt-0.5" id="rev-feedback-icon">🎯</div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider opacity-80">Đánh giá kết quả</div>
+            <p id="rev-feedback-text" class="text-sm sm:text-base font-medium mt-0.5"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc Review -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="review-filters">
+          <button onclick="setReviewFilter('all')" data-filter="all" class="rev-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-red-800 text-amber-50">
+            Tất cả
+          </button>
+          <button onclick="setReviewFilter('wrong')" data-filter="wrong" class="rev-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-red-700 border border-red-200 hover:bg-red-50">
+            Chỉ xem câu SAI
+          </button>
+          <button onclick="setReviewFilter('correct')" data-filter="correct" class="rev-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50">
+            Chỉ xem câu ĐÚNG
+          </button>
+          <button onclick="setReviewFilter('hot')" data-filter="hot" class="rev-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-amber-800 border border-amber-300 hover:bg-amber-50">
+            🔥 Câu Trọng tâm
+          </button>
+          <button onclick="setReviewFilter('noted')" data-filter="noted" class="rev-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-red-900 border border-amber-300 hover:bg-amber-50">
+            🗒 Có ghi chú
+          </button>
+        </div>
+        <div id="review-showing-count" class="text-xs font-semibold text-stone-500"></div>
+      </div>
+
+      <!-- Danh sách câu hỏi Review -->
+      <div id="review-list" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-auto border-t border-amber-200 bg-white py-5 text-center text-xs text-stone-600">
+    <div class="max-w-7xl mx-auto px-4">
+      Hệ thống Ôn tập Trắc nghiệm Pháp luật Việt Nam Đại cương • 4 Chương (115 câu) & 2 Đề thi thử (80 câu) • Tiến độ được lưu cục bộ trên trình duyệt.
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: TÓM TẮT TRỌNG TÂM & BẪY ĐỀ ==================== -->
+  <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden fade-in border border-amber-300">
+      <div class="px-6 py-4 bg-gradient-to-r from-red-800 via-red-700 to-amber-600 text-white flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-200">Tóm tắt Trọng tâm & Bẫy đề</div>
+          <h3 id="summary-modal-title" class="text-base sm:text-lg font-bold mt-0.5"></h3>
+        </div>
+        <button onclick="closeSummaryModal()" class="p-1.5 rounded-lg hover:bg-white/20 transition" aria-label="Đóng">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="summary-modal-body" class="p-6 overflow-y-auto space-y-3 text-sm text-stone-800 leading-relaxed"></div>
+      <div class="px-6 py-4 bg-amber-50/70 border-t border-amber-200 flex items-center justify-end gap-3">
+        <button onclick="closeSummaryModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 bg-white border border-amber-300 hover:bg-amber-50 transition">
+          Đóng
+        </button>
+        <button id="summary-modal-start-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-amber-50 bg-red-700 hover:bg-red-800 transition">
+          Bắt đầu ôn tập phần này
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: XÁC NHẬN CHUNG ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden fade-in border border-amber-300">
+      <div class="p-6 space-y-3">
+        <h3 id="confirm-modal-title" class="text-lg font-bold text-red-950">Xác nhận</h3>
+        <p id="confirm-modal-message" class="text-sm text-stone-600 leading-relaxed"></p>
+      </div>
+      <div class="px-6 py-4 bg-amber-50/70 border-t border-amber-200 flex items-center justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 bg-white border border-amber-300 hover:bg-amber-50 transition">
+          Hủy bỏ
+        </button>
+        <button id="confirm-modal-ok" class="px-4 py-2 rounded-xl text-sm font-semibold text-amber-50 bg-red-700 hover:bg-red-800 transition">
+          Xác nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script-v5.js"></script>
+</body>
+</html>
